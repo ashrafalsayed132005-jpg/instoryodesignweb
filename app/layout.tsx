@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import { Cairo } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
 import './globals.css'
@@ -8,6 +8,13 @@ const cairo = Cairo({
   weight: ['400', '500', '600', '700', '800', '900'],
   variable: '--font-cairo',
 })
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 1,
+  themeColor: '#0B1F24',
+}
 
 export const metadata: Metadata = {
   title: 'InStoryo Design | نبني براندات تنمو',
