@@ -3,6 +3,7 @@
 import Link from "next/link"
 import Image from "next/image"
 import { ArrowLeft } from "lucide-react"
+import { motion } from "framer-motion"
 import { LogoIcon } from "./logo"
 
 const WHATSAPP_LINK = "https://wa.me/message/4V63IWEKIYGPB1"
@@ -52,10 +53,13 @@ export function ServicesSection() {
         {/* Services Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
           {services.map((service, index) => (
-            <div
+            <motion.div
               key={service.id}
-              className="group relative bg-[#0F3B43]/50 rounded-2xl overflow-hidden border border-[#1DB7A6]/10 hover:border-[#1DB7A6]/30 transition-all duration-500"
-              style={{ animationDelay: `${index * 0.1}s` }}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: index * 0.15 }}
+              viewport={{ once: true, margin: "-100px" }}
+              className="group relative bg-[#0F3B43]/50 rounded-2xl overflow-hidden border border-[#1DB7A6]/10 hover:border-[#1DB7A6]/30 transition-all duration-500 hover:shadow-xl hover:shadow-[#1DB7A6]/20"
             >
               {/* Image Container */}
               <div className="relative h-64 md:h-72 overflow-hidden">
@@ -92,7 +96,7 @@ export function ServicesSection() {
                   <ArrowLeft className="w-4 h-4 transition-transform group-hover/link:-translate-x-1" />
                 </Link>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>

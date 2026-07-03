@@ -1,6 +1,7 @@
 "use client"
 
 import { Check } from "lucide-react"
+import { motion } from "framer-motion"
 
 const trustPoints = [
   {
@@ -50,14 +51,21 @@ export function TrustSection() {
         {/* Trust Points Grid */}
         <div className="grid md:grid-cols-3 gap-8 md:gap-10 max-w-5xl mx-auto">
           {trustPoints.map((point, index) => (
-            <div
+            <motion.div
               key={index}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: index * 0.15 }}
+              viewport={{ once: true, margin: "-100px" }}
               className="text-center md:text-right group"
             >
               {/* Check icon */}
-              <div className="w-12 h-12 mx-auto md:mx-0 md:mr-0 mb-5 rounded-xl bg-gradient-to-br from-[#1DB7A6] to-[#A7E6C9] flex items-center justify-center shadow-lg shadow-[#1DB7A6]/20 transition-transform duration-300 group-hover:scale-105">
+              <motion.div 
+                whileHover={{ scale: 1.15 }}
+                className="w-12 h-12 mx-auto md:mx-0 md:mr-0 mb-5 rounded-xl bg-gradient-to-br from-[#1DB7A6] to-[#A7E6C9] flex items-center justify-center shadow-lg shadow-[#1DB7A6]/20 transition-all duration-300 hover:shadow-[#1DB7A6]/40"
+              >
                 <Check className="w-6 h-6 text-[#0B1F24]" strokeWidth={3} />
-              </div>
+              </motion.div>
 
               <h3 className="text-lg md:text-xl font-bold text-[#F4F1EC] mb-3 leading-tight">
                 {point.title}
@@ -65,7 +73,7 @@ export function TrustSection() {
               <p className="text-[#A7E6C9]/70 text-sm md:text-base leading-relaxed">
                 {point.description}
               </p>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>

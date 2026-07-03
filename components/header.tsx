@@ -27,6 +27,21 @@ export function Header() {
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
+  const scrollToSection = (id: string) => {
+    const section = document.getElementById(id)
+    if (!section) return
+
+    const headerOffset = 90
+    const sectionTop = section.getBoundingClientRect().top + window.scrollY
+
+    window.scrollTo({
+      top: sectionTop - headerOffset,
+      behavior: "smooth",
+    })
+
+    setIsMenuOpen(false)
+  }
+
   return (
     <header
       className={`fixed top-0 right-0 left-0 z-50 transition-all duration-300 ${
@@ -47,13 +62,13 @@ export function Header() {
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-8">
             {navLinks.map((link) => (
-              <Link
+              <button
                 key={link.name}
-                href={link.href}
+                onClick={() => scrollToSection(link.href.replace("#", ""))}
                 className="text-[#F4F1EC] hover:text-[#1DB7A6] transition-colors text-sm font-medium"
               >
                 {link.name}
-              </Link>
+              </button>
             ))}
           </nav>
 
@@ -86,14 +101,13 @@ export function Header() {
         <div className="lg:hidden absolute top-full right-0 left-0 bg-[#0B1F24]/98 backdrop-blur-md border-t border-[#1DB7A6]/20">
           <nav className="container mx-auto px-4 py-6 flex flex-col gap-4">
             {navLinks.map((link) => (
-              <Link
+              <button
                 key={link.name}
-                href={link.href}
-                onClick={() => setIsMenuOpen(false)}
-                className="text-[#F4F1EC] hover:text-[#1DB7A6] transition-colors text-lg font-medium py-2"
+                onClick={() => scrollToSection(link.href.replace("#", ""))}
+                className="text-[#F4F1EC] hover:text-[#1DB7A6] transition-colors text-lg font-medium py-2 text-right"
               >
                 {link.name}
-              </Link>
+              </button>
             ))}
             <Link
               href={WHATSAPP_LINK}

@@ -3,6 +3,7 @@
 import Link from "next/link"
 import Image from "next/image"
 import { ArrowLeft } from "lucide-react"
+import { motion } from "framer-motion"
 
 const WHATSAPP_LINK = "https://wa.me/message/4V63IWEKIYGPB1"
 
@@ -60,38 +61,78 @@ export function HeroSection() {
       <div className="container mx-auto px-4 md:px-6 relative z-10">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-8 items-center">
           {/* Content */}
-          <div className="max-w-2xl animate-fade-in-up">
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-[#F4F1EC] mb-6">
+          <motion.div className="max-w-2xl">
+            <motion.h1 
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7 }}
+              className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight text-[#F4F1EC] mb-6"
+            >
               نصنع حضورًا بصريًا يجعل مشروعك{" "}
               <span className="text-[#FF8A00]">يبدو بمستواه الحقيقي</span>
-            </h1>
+            </motion.h1>
             
-            <p className="text-lg md:text-xl text-[#A7E6C9]/80 mb-8 leading-relaxed">
+            <motion.p 
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.2 }}
+              className="text-lg md:text-xl text-[#A7E6C9]/80 mb-8 leading-relaxed"
+            >
               نساعد البراندات الناشئة على بناء هوية واضحة، محتوى متناسق، وتغليف احترافي يعكس جودة المنتج أو الخدمة.
-            </p>
+            </motion.p>
 
-            <div className="flex flex-col sm:flex-row gap-4">
-              <Link
-                href={WHATSAPP_LINK}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 bg-[#FF8A00] text-[#0B1F24] px-8 py-4 rounded-full hover:bg-[#FF8A00]/90 transition-all text-lg font-bold shadow-lg shadow-[#FF8A00]/20"
+            <motion.div 
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.7, delay: 0.4 }}
+              className="flex flex-col sm:flex-row gap-4"
+            >
+              <motion.div
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
               >
-                <span>ابدأ مشروعك الآن</span>
-                <ArrowLeft className="w-5 h-5" />
-              </Link>
+                <Link
+                  href={WHATSAPP_LINK}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 bg-[#FF8A00] text-[#0B1F24] px-8 py-4 rounded-full hover:bg-[#FF8A00]/90 transition-all text-lg font-bold shadow-lg shadow-[#FF8A00]/20 hover:shadow-[#FF8A00]/40"
+                >
+                  <span>ابدأ مشروعك الآن</span>
+                  <ArrowLeft className="w-5 h-5" />
+                </Link>
+              </motion.div>
               
-              <Link
-                href="#services"
-                className="inline-flex items-center justify-center gap-2 bg-transparent border-2 border-[#1DB7A6]/50 text-[#F4F1EC] px-8 py-4 rounded-full hover:bg-[#1DB7A6]/10 hover:border-[#1DB7A6] transition-all text-lg font-medium"
+              <motion.div
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
               >
-                <span>شاهد الخدمات</span>
-              </Link>
-            </div>
-          </div>
+                <button
+                  onClick={() => {
+                    const servicesSection = document.getElementById("services")
+                    if (servicesSection) {
+                      const headerOffset = 90
+                      const sectionTop = servicesSection.getBoundingClientRect().top + window.scrollY
+                      window.scrollTo({
+                        top: sectionTop - headerOffset,
+                        behavior: "smooth",
+                      })
+                    }
+                  }}
+                  className="inline-flex items-center justify-center gap-2 bg-transparent border-2 border-[#1DB7A6]/50 text-[#F4F1EC] px-8 py-4 rounded-full hover:bg-[#1DB7A6]/10 hover:border-[#1DB7A6] transition-all text-lg font-medium w-full sm:w-auto"
+                >
+                  <span>شاهد الخدمات</span>
+                </button>
+              </motion.div>
+            </motion.div>
+          </motion.div>
 
           {/* Visual Collage */}
-          <div className="relative h-[400px] md:h-[500px] lg:h-[600px] animate-scale-in delay-200">
+          <motion.div 
+            initial={{ opacity: 0, scale: 0.9 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.7, delay: 0.2 }}
+            className="relative h-[400px] md:h-[500px] lg:h-[600px]"
+          >
             {/* Main Logo Element - Using actual logo image */}
             <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 md:w-80 md:h-80 animate-float">
               <Image
@@ -141,7 +182,7 @@ export function HeroSection() {
                 />
               </svg>
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

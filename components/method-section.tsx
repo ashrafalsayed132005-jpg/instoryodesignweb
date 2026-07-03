@@ -1,5 +1,7 @@
 "use client"
 
+import { motion } from "framer-motion"
+
 const steps = [
   {
     number: "01",
@@ -60,33 +62,46 @@ export function MethodSection() {
             {/* Steps */}
             <div className="space-y-10 md:space-y-14">
               {steps.map((step, index) => (
-                <div
+                <motion.div
                   key={step.number}
+                  initial={{ opacity: 0, x: 30 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.6, delay: index * 0.15 }}
+                  viewport={{ once: true, margin: "-100px" }}
                   className="relative flex items-start gap-6 md:gap-10 group"
                 >
                   {/* Number circle */}
                   <div className="relative z-10 flex-shrink-0">
-                    <div className={`w-16 h-16 md:w-20 md:h-20 rounded-xl flex items-center justify-center shadow-lg transition-transform duration-300 group-hover:scale-105 ${
-                      index % 2 === 0 
-                        ? "bg-gradient-to-br from-[#1DB7A6] to-[#A7E6C9] shadow-[#1DB7A6]/20" 
-                        : "bg-gradient-to-br from-[#FF8A00] to-[#FFB347] shadow-[#FF8A00]/20"
-                    }`}>
+                    <motion.div 
+                      whileHover={{ scale: 1.1 }}
+                      className={`w-16 h-16 md:w-20 md:h-20 rounded-xl flex items-center justify-center shadow-lg transition-all duration-300 ${
+                        index % 2 === 0 
+                          ? "bg-gradient-to-br from-[#1DB7A6] to-[#A7E6C9] shadow-[#1DB7A6]/20 hover:shadow-[#1DB7A6]/40" 
+                          : "bg-gradient-to-br from-[#FF8A00] to-[#FFB347] shadow-[#FF8A00]/20 hover:shadow-[#FF8A00]/40"
+                      }`}
+                    >
                       <span className="text-2xl md:text-3xl font-black text-[#0B1F24]">
                         {step.number}
                       </span>
-                    </div>
+                    </motion.div>
                   </div>
 
                   {/* Content */}
-                  <div className="flex-1 pt-1 md:pt-2">
+                  <motion.div 
+                    className="flex-1 pt-1 md:pt-2"
+                    initial={{ opacity: 0 }}
+                    whileInView={{ opacity: 1 }}
+                    transition={{ duration: 0.6, delay: index * 0.15 + 0.2 }}
+                    viewport={{ once: true, margin: "-100px" }}
+                  >
                     <h3 className="text-lg md:text-xl lg:text-2xl font-bold text-[#F4F1EC] mb-2 md:mb-3 leading-tight">
                       {step.title}
                     </h3>
                     <p className="text-[#A7E6C9]/70 text-sm md:text-base leading-relaxed max-w-lg">
                       {step.description}
                     </p>
-                  </div>
-                </div>
+                  </motion.div>
+                </motion.div>
               ))}
             </div>
           </div>

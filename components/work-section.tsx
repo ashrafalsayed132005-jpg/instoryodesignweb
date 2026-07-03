@@ -2,8 +2,8 @@
 
 import { useState, useEffect } from "react"
 import Image from "next/image"
-import { motion } from "framer-motion"
-import { X } from "lucide-react"
+import { motion, AnimatePresence } from "framer-motion"
+import { X, ChevronLeft, ChevronRight } from "lucide-react"
 
 const categories = [
   { id: "all", name: "الكل" },
@@ -128,24 +128,45 @@ export function WorkSection() {
     ? works
     : works.filter((work) => work.category === activeCategory)
 
-  // Handle Escape key to close modal
+  const allWorks = works
+  const selectedIndex = selectedWork ? allWorks.findIndex(w => w.id === selectedWork.id) : -1
+
+  // Handle Escape key and keyboard navigation
   useEffect(() => {
-    const handleEscapeKey = (event: KeyboardEvent) => {
+    const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setSelectedWork(null)
+      }
+      if (event.key === "ArrowRight" && selectedWork) {
+        const nextIndex = (selectedIndex + 1) % allWorks.length
+        setSelectedWork(allWorks[nextIndex])
+      }
+      if (event.key === "ArrowLeft" && selectedWork) {
+        const prevIndex = selectedIndex === 0 ? allWorks.length - 1 : selectedIndex - 1
+        setSelectedWork(allWorks[prevIndex])
       }
     }
 
     if (selectedWork) {
-      document.addEventListener("keydown", handleEscapeKey)
+      document.addEventListener("keydown", handleKeyDown)
       document.body.style.overflow = "hidden"
     }
 
     return () => {
-      document.removeEventListener("keydown", handleEscapeKey)
+      document.removeEventListener("keydown", handleKeyDown)
       document.body.style.overflow = "auto"
     }
-  }, [selectedWork])
+  }, [selectedWork, selectedIndex, allWorks])
+
+  const goToPrevious = () => {
+    const prevIndex = selectedIndex === 0 ? allWorks.length - 1 : selectedIndex - 1
+    setSelectedWork(allWorks[prevIndex])
+  }
+
+  const goToNext = () => {
+    const nextIndex = (selectedIndex + 1) % allWorks.length
+    setSelectedWork(allWorks[nextIndex])
+  }
 
   return (
     <section id="work" className="py-24 md:py-32 relative overflow-hidden">
@@ -161,10 +182,16 @@ export function WorkSection() {
           <span className="text-[#1DB7A6] text-sm font-bold tracking-wider uppercase mb-4 block">
             أعمالنا
           </span>
-          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#F4F1EC] mb-6 leading-tight">
+          <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[#F4F1EC] mb-4 leading-tight">
             نماذج من أعمالنا{" "}
             <span className="text-[#FF8A00]">مع عملائنا</span>
           </h2>
+          <p className="text-[#A7E6C9]/70 text-lg mb-4">
+            اضغط على أي مشروع لمشاهدة التصميم بشكل أوضح
+          </p>
+          <span className="text-[#1DB7A6] text-sm font-semibold">
+            {filteredWorks.length} مشروع مختار
+          </span>
         </div>
 
         {/* Category Tabs */}
@@ -186,99 +213,136 @@ export function WorkSection() {
 
         {/* Works Grid */}
         <motion.div 
-          className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6"
+          className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ duration: 0.5, staggerChildren: 0.1 }}
+          transition={{ duration: 0.5 }}
         >
           {filteredWorks.map((work, index) => (
             <motion.button
               key={work.id}
               onClick={() => setSelectedWork(work)}
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: 20 }}
-              transition={{ duration: 0.4, delay: index * 0.05 }}
-              className="group relative aspect-square rounded-xl overflow-hidden bg-[#0F3B43] border border-[#1DB7A6]/10 hover:border-[#1DB7A6]/30 transition-all duration-500 hover:shadow-lg hover:shadow-[#1DB7A6]/20 cursor-pointer"
+              transition={{ duration: 0.5, delay: index * 0.08 }}
+              className="group relative aspect-square rounded-2xl overflow-hidden bg-[#0F3B43] border border-[#1DB7A6]/20 hover:border-[#1DB7A6]/60 transition-all duration-500 hover:shadow-2xl hover:shadow-[#1DB7A6]/30 cursor-pointer hover:scale-105"
             >
               <Image
                 src={work.image}
                 alt={work.title}
                 fill
-                className="object-cover transition-transform duration-700 group-hover:scale-110"
-                sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                className="object-cover transition-transform duration-700 group-hover:scale-125"
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
               />
-              {/* Overlay on hover */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F24]/90 via-[#0B1F24]/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-end justify-between p-4">
-                <div className="w-full text-right">
-                  <span className="text-[#1DB7A6] text-xs font-semibold tracking-wide uppercase block mb-2">
-                    اضغط للعرض
+              {/* Dark Overlay - Always visible at base level */}
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F24]/95 via-[#0B1F24]/50 to-transparent opacity-60 group-hover:opacity-95 transition-opacity duration-400" />
+              
+              {/* Content Overlay */}
+              <div className="absolute inset-0 flex flex-col items-end justify-between p-4 md:p-5">
+                {/* Top Section */}
+                <div className="w-full text-right opacity-0 group-hover:opacity-100 transition-opacity duration-400">
+                  <span className="text-[#1DB7A6] text-xs font-bold tracking-widest uppercase block mb-1 animate-pulse">
+                    عرض المشروع
                   </span>
                 </div>
-                <span className="text-[#F4F1EC] text-sm md:text-base font-medium">
+                
+                {/* Bottom Section - Always visible but animation on hover */}
+                <motion.span 
+                  className="text-[#F4F1EC] text-sm md:text-base font-bold leading-snug text-right"
+                  initial={{ opacity: 0.8 }}
+                  whileHover={{ opacity: 1 }}
+                >
                   {work.title}
-                </span>
+                </motion.span>
               </div>
             </motion.button>
           ))}
         </motion.div>
 
         {/* Lightbox Modal */}
-        {selectedWork && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.3 }}
-            onClick={() => setSelectedWork(null)}
-            className="fixed inset-0 bg-[#0B1F24]/80 backdrop-blur-sm z-50 flex items-center justify-center p-4"
-          >
+        <AnimatePresence>
+          {selectedWork && (
             <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              transition={{ duration: 0.3 }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-5xl"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.25 }}
+              onClick={() => setSelectedWork(null)}
+              className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/70 backdrop-blur-md p-4"
             >
-              {/* Close Button */}
-              <button
-                onClick={() => setSelectedWork(null)}
-                className="absolute -top-12 right-0 z-10 p-2 text-[#F4F1EC] hover:text-[#1DB7A6] transition-colors"
-                aria-label="إغلاق"
-              >
-                <X size={32} />
-              </button>
-
-              {/* Image Container */}
-              <div className="relative w-full aspect-square md:aspect-auto md:max-h-[80vh] rounded-xl overflow-hidden bg-[#0F3B43]">
-                <Image
-                  src={selectedWork.image}
-                  alt={selectedWork.title}
-                  fill
-                  className="object-contain"
-                  sizes="100vw"
-                  priority
-                />
-              </div>
-
-              {/* Info Section */}
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3, delay: 0.1 }}
-                className="mt-6 text-center"
+                initial={{ scale: 0.94, opacity: 0, y: 20 }}
+                animate={{ scale: 1, opacity: 1, y: 0 }}
+                exit={{ scale: 0.94, opacity: 0, y: 20 }}
+                transition={{ duration: 0.25, ease: "easeOut" }}
+                onClick={(e) => e.stopPropagation()}
+                className="relative z-[10000] w-full max-w-6xl"
               >
-                <p className="text-[#1DB7A6] text-sm font-semibold tracking-wide uppercase mb-2">
-                  {categories.find(c => c.id === selectedWork.category)?.name}
-                </p>
-                <h3 className="text-2xl md:text-3xl font-bold text-[#F4F1EC]">
-                  {selectedWork.title}
-                </h3>
+                {/* Close Button */}
+                <button
+                  onClick={() => setSelectedWork(null)}
+                  className="absolute -top-12 right-0 md:left-0 md:right-auto z-[10001] text-white hover:text-[#1DB7A6] transition-colors p-2"
+                  aria-label="إغلاق"
+                >
+                  <X size={36} />
+                </button>
+
+                {/* Main Container */}
+                <div className="rounded-3xl border border-white/10 bg-[#071f22] p-4 md:p-6 shadow-2xl">
+                  {/* Image Container - NOT blurred */}
+                  <div className="relative w-full aspect-[4/3] md:aspect-auto md:h-[70vh] rounded-2xl overflow-hidden bg-[#0B1F24]">
+                    <Image
+                      src={selectedWork.image}
+                      alt={selectedWork.title}
+                      fill
+                      className="object-contain"
+                      sizes="(max-width: 768px) 90vw, 80vw"
+                      priority
+                    />
+                  </div>
+
+                  {/* Info Section */}
+                  <motion.div
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.3, delay: 0.15 }}
+                    className="mt-6 md:mt-8 text-center px-4"
+                  >
+                    <p className="text-[#1DB7A6] text-xs md:text-sm font-bold tracking-widest uppercase mb-3">
+                      {categories.find(c => c.id === selectedWork.category)?.name}
+                    </p>
+                    <h3 className="text-2xl md:text-4xl font-bold text-white mb-6">
+                      {selectedWork.title}
+                    </h3>
+
+                    {/* Navigation Counter and Arrows */}
+                    <div className="flex items-center justify-center gap-6">
+                      <button
+                        onClick={goToPrevious}
+                        className="p-3 rounded-full hover:bg-white/10 transition-colors text-white hover:text-[#1DB7A6]"
+                        aria-label="المشروع السابق"
+                      >
+                        <ChevronRight size={24} />
+                      </button>
+                      
+                      <span className="text-[#A7E6C9] text-sm font-medium min-w-[60px]">
+                        {selectedIndex + 1} / {allWorks.length}
+                      </span>
+                      
+                      <button
+                        onClick={goToNext}
+                        className="p-3 rounded-full hover:bg-white/10 transition-colors text-white hover:text-[#1DB7A6]"
+                        aria-label="المشروع التالي"
+                      >
+                        <ChevronLeft size={24} />
+                      </button>
+                    </div>
+                  </motion.div>
+                </div>
               </motion.div>
             </motion.div>
-          </motion.div>
-        )}
+          )}
+        </AnimatePresence>
       </div>
     </section>
   )
