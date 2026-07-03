@@ -1,7 +1,9 @@
 "use client"
 
-import { useState } from "react"
+import { useState, useEffect } from "react"
 import Image from "next/image"
+import { motion } from "framer-motion"
+import { X } from "lucide-react"
 
 const categories = [
   { id: "all", name: "الكل" },
@@ -120,10 +122,30 @@ const works = [
 
 export function WorkSection() {
   const [activeCategory, setActiveCategory] = useState("all")
+  const [selectedWork, setSelectedWork] = useState<typeof works[0] | null>(null)
 
   const filteredWorks = activeCategory === "all"
     ? works
     : works.filter((work) => work.category === activeCategory)
+
+  // Handle Escape key to close modal
+  useEffect(() => {
+    const handleEscapeKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setSelectedWork(null)
+      }
+    }
+
+    if (selectedWork) {
+      document.addEventListener("keydown", handleEscapeKey)
+      document.body.style.overflow = "hidden"
+    }
+
+    return () => {
+      document.removeEventListener("keydown", handleEscapeKey)
+      document.body.style.overflow = "auto"
+    }
+  }, [selectedWork])
 
   return (
     <section id="work" className="py-24 md:py-32 relative overflow-hidden">
@@ -163,11 +185,21 @@ export function WorkSection() {
         </div>
 
         {/* Works Grid */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
-          {filteredWorks.map((work) => (
-            <div
+        <motion.div 
+          className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.5, staggerChildren: 0.1 }}
+        >
+          {filteredWorks.map((work, index) => (
+            <motion.button
               key={work.id}
-              className="group relative aspect-square rounded-xl overflow-hidden bg-[#0F3B43] border border-[#1DB7A6]/10 hover:border-[#1DB7A6]/30 transition-all duration-500"
+              onClick={() => setSelectedWork(work)}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: 20 }}
+              transition={{ duration: 0.4, delay: index * 0.05 }}
+              className="group relative aspect-square rounded-xl overflow-hidden bg-[#0F3B43] border border-[#1DB7A6]/10 hover:border-[#1DB7A6]/30 transition-all duration-500 hover:shadow-lg hover:shadow-[#1DB7A6]/20 cursor-pointer"
             >
               <Image
                 src={work.image}
@@ -177,14 +209,76 @@ export function WorkSection() {
                 sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
               />
               {/* Overlay on hover */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F24]/90 via-[#0B1F24]/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-4">
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0B1F24]/90 via-[#0B1F24]/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-end justify-between p-4">
+                <div className="w-full text-right">
+                  <span className="text-[#1DB7A6] text-xs font-semibold tracking-wide uppercase block mb-2">
+                    اضغط للعرض
+                  </span>
+                </div>
                 <span className="text-[#F4F1EC] text-sm md:text-base font-medium">
                   {work.title}
                 </span>
               </div>
-            </div>
+            </motion.button>
           ))}
-        </div>
+        </motion.div>
+
+        {/* Lightbox Modal */}
+        {selectedWork && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.3 }}
+            onClick={() => setSelectedWork(null)}
+            className="fixed inset-0 bg-[#0B1F24]/80 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              transition={{ duration: 0.3 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-5xl"
+            >
+              {/* Close Button */}
+              <button
+                onClick={() => setSelectedWork(null)}
+                className="absolute -top-12 right-0 z-10 p-2 text-[#F4F1EC] hover:text-[#1DB7A6] transition-colors"
+                aria-label="إغلاق"
+              >
+                <X size={32} />
+              </button>
+
+              {/* Image Container */}
+              <div className="relative w-full aspect-square md:aspect-auto md:max-h-[80vh] rounded-xl overflow-hidden bg-[#0F3B43]">
+                <Image
+                  src={selectedWork.image}
+                  alt={selectedWork.title}
+                  fill
+                  className="object-contain"
+                  sizes="100vw"
+                  priority
+                />
+              </div>
+
+              {/* Info Section */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.3, delay: 0.1 }}
+                className="mt-6 text-center"
+              >
+                <p className="text-[#1DB7A6] text-sm font-semibold tracking-wide uppercase mb-2">
+                  {categories.find(c => c.id === selectedWork.category)?.name}
+                </p>
+                <h3 className="text-2xl md:text-3xl font-bold text-[#F4F1EC]">
+                  {selectedWork.title}
+                </h3>
+              </motion.div>
+            </motion.div>
+          </motion.div>
+        )}
       </div>
     </section>
   )
