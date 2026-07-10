@@ -128,8 +128,8 @@ export function WorkSection() {
     ? works
     : works.filter((work) => work.category === activeCategory)
 
-  const allWorks = works
-  const selectedIndex = selectedWork ? allWorks.findIndex(w => w.id === selectedWork.id) : -1
+  // Use filtered works for navigation within modal
+  const selectedIndex = selectedWork ? filteredWorks.findIndex(w => w.id === selectedWork.id) : -1
 
   // Handle Escape key and keyboard navigation
   useEffect(() => {
@@ -137,13 +137,13 @@ export function WorkSection() {
       if (event.key === "Escape") {
         setSelectedWork(null)
       }
-      if (event.key === "ArrowRight" && selectedWork) {
-        const nextIndex = (selectedIndex + 1) % allWorks.length
-        setSelectedWork(allWorks[nextIndex])
+      if (event.key === "ArrowRight" && selectedWork && filteredWorks.length > 0) {
+        const nextIndex = (selectedIndex + 1) % filteredWorks.length
+        setSelectedWork(filteredWorks[nextIndex])
       }
-      if (event.key === "ArrowLeft" && selectedWork) {
-        const prevIndex = selectedIndex === 0 ? allWorks.length - 1 : selectedIndex - 1
-        setSelectedWork(allWorks[prevIndex])
+      if (event.key === "ArrowLeft" && selectedWork && filteredWorks.length > 0) {
+        const prevIndex = selectedIndex === 0 ? filteredWorks.length - 1 : selectedIndex - 1
+        setSelectedWork(filteredWorks[prevIndex])
       }
     }
 
@@ -156,16 +156,18 @@ export function WorkSection() {
       document.removeEventListener("keydown", handleKeyDown)
       document.body.style.overflow = "auto"
     }
-  }, [selectedWork, selectedIndex, allWorks])
+  }, [selectedWork, selectedIndex, filteredWorks])
 
   const goToPrevious = () => {
-    const prevIndex = selectedIndex === 0 ? allWorks.length - 1 : selectedIndex - 1
-    setSelectedWork(allWorks[prevIndex])
+    if (filteredWorks.length === 0) return
+    const prevIndex = selectedIndex === 0 ? filteredWorks.length - 1 : selectedIndex - 1
+    setSelectedWork(filteredWorks[prevIndex])
   }
 
   const goToNext = () => {
-    const nextIndex = (selectedIndex + 1) % allWorks.length
-    setSelectedWork(allWorks[nextIndex])
+    if (filteredWorks.length === 0) return
+    const nextIndex = (selectedIndex + 1) % filteredWorks.length
+    setSelectedWork(filteredWorks[nextIndex])
   }
 
   return (
@@ -326,7 +328,7 @@ export function WorkSection() {
                       </button>
                       
                       <span className="text-[#A7E6C9] text-sm font-medium min-w-[60px]">
-                        {selectedIndex + 1} / {allWorks.length}
+                        {selectedIndex + 1} / {filteredWorks.length}
                       </span>
                       
                       <button

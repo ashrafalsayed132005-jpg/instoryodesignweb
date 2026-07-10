@@ -126,61 +126,121 @@ export function HeroSection() {
             </motion.div>
           </motion.div>
 
-          {/* Visual Collage */}
+          {/* Founders Section */}
           <motion.div 
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.7, delay: 0.2 }}
-            className="relative h-[400px] md:h-[500px] lg:h-[600px]"
+            className="relative h-[500px] md:h-[600px] lg:h-[700px] flex flex-col items-center justify-center"
           >
-            {/* Main Logo Element - Using actual logo image */}
-            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-64 h-64 md:w-80 md:h-80 animate-float">
-              <Image
-                src="https://hebbkx1anhila5yf.public.blob.vercel-storage.com/IMG_4861-sM8aWgaj3JtPuKk1Euml9epgXvYsYt.jpeg"
-                alt="InStoryo Logo"
-                width={320}
-                height={320}
-                className="w-full h-full object-contain"
-                priority
-              />
-            </div>
-
-            {/* Floating Mockup Cards */}
-            <div className="absolute top-10 right-10 w-32 h-20 md:w-40 md:h-24 bg-[#0F3B43] rounded-lg shadow-xl border border-[#1DB7A6]/20 flex items-center justify-center animate-float delay-100">
-              <div className="text-center">
-                <div className="w-8 h-8 mx-auto mb-1 rounded bg-gradient-to-br from-[#1DB7A6] to-[#A7E6C9]" />
-                <span className="text-xs text-[#A7E6C9]">Brand Card</span>
-              </div>
-            </div>
-
-            <div className="absolute bottom-20 right-5 w-28 h-36 md:w-36 md:h-44 bg-[#F4F1EC] rounded-lg shadow-xl flex items-center justify-center animate-float delay-300">
-              <div className="text-center p-3">
-                <div className="w-10 h-10 mx-auto mb-2 rounded-full bg-gradient-to-br from-[#FF8A00] to-[#1DB7A6]" />
-                <div className="h-2 w-16 bg-[#0F3B43]/20 rounded mb-1" />
-                <div className="h-2 w-12 bg-[#0F3B43]/10 rounded mx-auto" />
-              </div>
-            </div>
-
-            <div className="absolute top-20 left-5 w-24 h-32 md:w-28 md:h-40 bg-[#0F3B43] rounded-lg shadow-xl border border-[#FF8A00]/30 flex items-center justify-center animate-float delay-500">
-              <div className="text-center p-2">
-                <div className="w-full h-16 rounded bg-gradient-to-b from-[#FF8A00]/30 to-transparent mb-2" />
-                <div className="h-1.5 w-12 bg-[#F4F1EC]/30 rounded mb-1" />
-                <div className="h-1.5 w-8 bg-[#F4F1EC]/20 rounded mx-auto" />
-              </div>
-            </div>
-
-            <div className="absolute bottom-10 left-10 w-20 h-20 md:w-24 md:h-24 bg-[#FF8A00] rounded-xl shadow-xl flex items-center justify-center animate-float delay-200">
-              <svg
-                viewBox="0 0 40 40"
-                className="w-10 h-10 md:w-12 md:h-12"
-                fill="none"
-              >
-                <path
-                  d="M20 8 L32 20 L20 32 L8 20 Z"
-                  fill="#0B1F24"
-                  opacity="0.8"
-                />
+            {/* Orbit Container */}
+            <motion.div
+              animate={{ rotate: 360 }}
+              transition={{ duration: 22, repeat: Infinity, ease: "linear" }}
+              className="absolute inset-0 flex items-center justify-center"
+            >
+              {/* Orbit SVG */}
+              <svg className="absolute w-full h-full" viewBox="0 0 400 400" fill="none">
+                {/* Outer orbit line */}
+                <circle cx="200" cy="200" r="140" stroke="#1DB7A6" strokeWidth="1" opacity="0.3" strokeDasharray="5,5" />
+                {/* Inner orbit line */}
+                <circle cx="200" cy="200" r="100" stroke="#FF8A00" strokeWidth="1" opacity="0.3" strokeDasharray="5,5" />
               </svg>
+
+              {/* Floating Glow Dots - Outer orbit */}
+              <motion.div
+                className="absolute w-2 h-2 bg-[#1DB7A6] rounded-full shadow-lg shadow-[#1DB7A6]/60"
+                style={{
+                  top: "30px",
+                  left: "200px",
+                  transform: "translate(-50%, -50%)",
+                }}
+                animate={{ scale: [1, 1.3, 1] }}
+                transition={{ duration: 3, repeat: Infinity }}
+              />
+              <motion.div
+                className="absolute w-2 h-2 bg-[#FF8A00] rounded-full shadow-lg shadow-[#FF8A00]/60"
+                style={{
+                  bottom: "30px",
+                  left: "200px",
+                  transform: "translate(-50%, 50%)",
+                }}
+                animate={{ scale: [1, 1.3, 1] }}
+                transition={{ duration: 3, repeat: Infinity, delay: 1.5 }}
+              />
+            </motion.div>
+
+            {/* Founders Container */}
+            <div className="absolute inset-0 flex items-center justify-center px-4">
+              <div className="relative w-full max-w-xs md:max-w-md lg:max-w-lg h-full flex items-center justify-center">
+                {/* Ashraf - Left */}
+                <motion.div
+                  animate={{ y: [-8, 8, -8] }}
+                  transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+                  className="absolute left-4 md:left-0 w-28 md:w-32 lg:w-40 flex flex-col items-center"
+                >
+                  {/* Ashraf Profile */}
+                  <motion.div
+                    className="relative w-28 md:w-32 lg:w-40 aspect-square rounded-full overflow-hidden border-2 border-[#1DB7A6] shadow-2xl shadow-[#1DB7A6]/40 mb-3"
+                    whileHover={{ scale: 1.05 }}
+                  >
+                    <Image
+                      src="/founders/ashraf.jpg"
+                      alt="Ashraf Alsayed - Co-Founder"
+                      fill
+                      className="object-cover object-center"
+                      sizes="(max-width: 768px) 112px, (max-width: 1024px) 128px, 160px"
+                      priority
+                    />
+                  </motion.div>
+
+                  {/* Ashraf Glass Card */}
+                  <motion.div
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.7, delay: 0.6 }}
+                    className="bg-[#0B1F24]/60 backdrop-blur-md border border-white/10 rounded-lg p-2 md:p-3 text-center w-full shadow-lg"
+                  >
+                    <h3 className="text-white font-bold text-sm md:text-base">Ashraf Alsayed</h3>
+                    <p className="text-[#1DB7A6] text-xs md:text-sm font-semibold">Co-Founder</p>
+                    <p className="text-[#A7E6C9]/60 text-xs md:text-xs">Brand Identity</p>
+                  </motion.div>
+                </motion.div>
+
+                {/* Youssif - Right */}
+                <motion.div
+                  animate={{ y: [8, -8, 8] }}
+                  transition={{ duration: 6, repeat: Infinity, ease: "easeInOut", delay: 0.3 }}
+                  className="absolute right-4 md:right-0 w-28 md:w-32 lg:w-40 flex flex-col items-center"
+                >
+                  {/* Youssif Profile */}
+                  <motion.div
+                    className="relative w-28 md:w-32 lg:w-40 aspect-square rounded-full overflow-hidden border-2 border-[#FF8A00] shadow-2xl shadow-[#FF8A00]/40 mb-3"
+                    whileHover={{ scale: 1.05 }}
+                  >
+                    <Image
+                      src="/founders/youssif.jpg"
+                      alt="Youssif Badawy - Co-Founder"
+                      fill
+                      className="object-cover object-center"
+                      sizes="(max-width: 768px) 112px, (max-width: 1024px) 128px, 160px"
+                      priority
+                    />
+                  </motion.div>
+
+                  {/* Youssif Glass Card */}
+                  <motion.div
+                    initial={{ opacity: 0, y: 10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.7, delay: 0.8 }}
+                    className="bg-[#0B1F24]/60 backdrop-blur-md border border-white/10 rounded-lg p-2 md:p-3 text-center w-full shadow-lg"
+                  >
+                    <h3 className="text-white font-bold text-sm md:text-base">Youssif Badawy</h3>
+                    <p className="text-[#FF8A00] text-xs md:text-sm font-semibold">Co-Founder</p>
+                    <p className="text-[#A7E6C9]/60 text-xs md:text-xs">Visual Identity</p>
+                  </motion.div>
+                </motion.div>
+              </div>
             </div>
           </motion.div>
         </div>
